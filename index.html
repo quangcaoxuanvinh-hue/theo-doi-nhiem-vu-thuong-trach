@@ -148,8 +148,13 @@ main.wrap,footer{position:relative;z-index:1}header.top{z-index:3}
 @media (max-width:1380px){.xuan-canh,.xuan .den.l1,.xuan .den.r1{display:none}}
 @media (max-width:640px){.xuan b{font-size:12.5px;padding:7px 0}.xuan .den.l2,.xuan .den.r2{display:none}}
 .box.c-kh{border-top:4px solid #B8AFAB}
-/* Ảnh nền tiêu đề: tên trang đè lên tòa nhà bên trái, khẩu hiệu và ngày tháng bên phải */
-header.top{background:linear-gradient(90deg,rgba(14,16,24,.6) 0,rgba(14,16,24,.46) 28%,rgba(14,16,24,0) 44%),linear-gradient(90deg,rgba(9,28,52,0) 42%,rgba(9,28,52,.7) 60%),url("anh-nen-ngang.jpg") 0 60%/cover no-repeat #12304E;box-sizing:border-box;height:min(33.333vh,34vw);min-height:215px}
+/* Nền động tiêu đề: bốn cảnh luân phiên; tên trang bên trái, khẩu hiệu và ngày tháng bên phải */
+.nen{position:absolute;inset:0;overflow:hidden}.nen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 0s 1.2s,transform 0s 1.3s}
+.nen video.on{opacity:1;z-index:1;transform:scale(1.045);transition:opacity 1.2s ease,transform 9s linear}
+.nen::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(12,14,20,.64) 0,rgba(12,14,20,.5) 28%,rgba(12,14,20,0) 46%),linear-gradient(90deg,rgba(7,24,46,0) 44%,rgba(7,24,46,.66) 62%)}
+.nen-nut{position:absolute;left:10px;bottom:8px;z-index:2;width:28px;height:28px;padding:0;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(8,20,36,.55);color:#fff;cursor:pointer;display:grid;place-items:center}
+.nen-nut svg{width:12px;height:12px;fill:currentColor}
+header.top{background:#12304E;box-sizing:border-box;height:min(33.333vh,34vw);min-height:215px}
 header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cq khau" "tde khau" "tde ngay";grid-template-rows:auto auto 1fr;column-gap:28px;row-gap:8px;align-content:center;align-items:start;padding-block:12px}
 header.top .cq{grid-area:cq;text-align:center;justify-self:start}header.top .tde{grid-area:tde}header.top .tde p{max-width:min(440px,40vw)}
 header.top .khau{grid-area:khau;text-align:center;text-transform:uppercase;white-space:nowrap;line-height:1.2}
@@ -158,9 +163,9 @@ header.top .khau{grid-area:khau;text-align:center;text-transform:uppercase;white
 header.top .ngay{grid-area:ngay;justify-self:end;text-align:right;justify-items:end;gap:4px;background:rgba(8,20,36,.6);border:1px solid rgba(150,215,235,.28);border-radius:10px;padding:6px 14px}
 header.top .ngay .chip{background:none;padding:0}
 header.top .ngay i,header.top .tde,header.top .cq{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.7)}
-@media (max-width:760px){header.top{display:block;height:auto;min-height:0;background:url("anh-nen-dt.jpg") 50% 0/100% auto no-repeat #7E0F15;padding-top:52.2vw}header.top .khau{position:absolute;left:0;right:0;top:calc(-52.2vw + 8px)}.khau b{font-size:9vw}.khau span{font-size:3.3vw}header.top .tde p{max-width:none}header.top .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"cq" "tde" "ngay";grid-template-rows:none;padding-block:16px 18px}header.top .ngay{background:none;border:0;padding:0;gap:8px}}
+@media (max-width:760px){header.top{display:block;height:auto;min-height:0;background:#7E0F15;padding-top:52.2vw}.nen{bottom:auto;height:52.2vw}.nen::after{background:linear-gradient(180deg,rgba(7,24,46,.85) 0,rgba(7,24,46,.5) 34%,rgba(7,24,46,0) 58%)}.nen-nut{bottom:auto;top:calc(52.2vw - 36px)}header.top .khau{position:absolute;left:0;right:0;top:calc(-52.2vw + 8px)}.khau b{font-size:9vw}.khau span{font-size:3.3vw}header.top .tde p{max-width:none}header.top .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"cq" "tde" "ngay";grid-template-rows:none;padding-block:16px 18px}header.top .ngay{background:none;border:0;padding:0;gap:8px}}
 </style></head><body>
-<header class="top"><div class="wrap">
+<header class="top"><div class="nen" aria-hidden="true"><video muted playsinline preload="none" poster="nen-1.jpg" src="nen-1.mp4" style="object-position:20% 72%" class="on"></video><video muted playsinline preload="none" poster="nen-2.jpg" src="nen-2.mp4" style="object-position:25% 31%"></video><video muted playsinline preload="none" poster="nen-3.jpg" src="nen-3.mp4" style="object-position:20% 75%"></video><video muted playsinline preload="none" poster="nen-4.jpg" src="nen-4.mp4" style="object-position:12% 74%"></video></div><button class="nen-nut" id="nen-nut" type="button"></button><div class="wrap">
   <div class="cq">Đảng ủy xã Thượng Trạch<br>Văn phòng<span class="sao">★</span></div>
   <div class="tde"><h1>Theo dõi nhiệm vụ</h1><p>Nhiệm vụ do cấp ủy cấp tỉnh, Ban Chấp hành, Ban Thường vụ, Thường trực Đảng ủy xã giao</p></div>
   <div class="khau"><b>Chuyển đổi số</b><span>Kết nối biên cương • Phát triển cộng đồng</span></div>
@@ -226,7 +231,7 @@ header.top .ngay i,header.top .tde,header.top .cq{text-shadow:0 1px 3px rgba(0,0
 <script>
 (() => {
 "use strict";
-const D = {"luc": "2026-12-24T15:21", "nv": [{"ma": "TU-BT-005", "nd": "Nâng cao hiệu quả hoạt động của chính quyền địa phương hai cấp", "lv": "Tổ chức - cán bộ", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-BT-006", "nd": "Thực hiện Nghị quyết 57-NQ/TW, phát triển hạ tầng số và dữ liệu", "lv": "Chuyển đổi số", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-BT-007", "nd": "Tăng tốc giải ngân, tháo gỡ vướng mắc đất đai, giải phóng mặt bằng", "lv": "Đầu tư công", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-BT-008", "nd": "Hoàn thiện hồ sơ di sản tư liệu “Vĩ tuyến 17” trình UNESCO", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-BTV-001", "nd": "Tổ chức Tháng hành động vì người cao tuổi Việt Nam", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh giao", "ct": "Ủy ban MTTQ Việt Nam xã", "han": "", "tt": "Đang triển khai"}]};
+const D = {"luc": "2026-12-24T15:26", "nv": [{"ma": "TU-BT-005", "nd": "Nâng cao hiệu quả hoạt động của chính quyền địa phương hai cấp", "lv": "Tổ chức - cán bộ", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-BT-006", "nd": "Thực hiện Nghị quyết 57-NQ/TW, phát triển hạ tầng số và dữ liệu", "lv": "Chuyển đổi số", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-BT-007", "nd": "Tăng tốc giải ngân, tháo gỡ vướng mắc đất đai, giải phóng mặt bằng", "lv": "Đầu tư công", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-BT-008", "nd": "Hoàn thiện hồ sơ di sản tư liệu “Vĩ tuyến 17” trình UNESCO", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-BTV-001", "nd": "Tổ chức Tháng hành động vì người cao tuổi Việt Nam", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh giao", "ct": "Ủy ban MTTQ Việt Nam xã", "han": "", "tt": "Đang triển khai"}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const p2 = n => String(n).padStart(2, "0"), DAY = 864e5;
@@ -256,6 +261,17 @@ const NGUON = ["Cấp tỉnh giao", "Ban Chấp hành Đảng ủy xã", "Ban Th
 const F = { q: "", tt: "", ng: "", vb: "", ct: "", lv: "", kd: "han", tu: "", den: "", thang: "", sx: "han" };
 let SEG = "", TK = "ng", HIEN = 100, LHIEN = 100;
 const dem = (ds, k) => ds.filter(t => t.s.k === k).length;
+/* ── Nền động tiêu đề ── */
+(() => { const V = [...document.querySelectorAll(".nen video")], nut = $("nen-nut"), CANH = 6.8; let k = 0, chay = !matchMedia("(prefers-reduced-motion: reduce)").matches, hen = 0;
+  const hinh = () => { nut.innerHTML = chay ? '<svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>' : '<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg>'; nut.setAttribute("aria-label", chay ? "Dừng nền chuyển động" : "Chạy nền chuyển động"); nut.title = nut.getAttribute("aria-label"); };
+  const phat = v => { const p = v.play(); if (p) p.catch(() => {}); };   // trình duyệt chặn phát thì vẫn còn ảnh tĩnh
+  function mo(i) { const cu = V[k]; k = i % V.length; const v = V[k]; try { v.currentTime = 0; } catch (e) {} phat(v);
+    V.forEach(x => x.classList.toggle("on", x === v)); if (cu !== v) setTimeout(() => { if (cu !== V[k]) cu.pause(); }, 1300);
+    V[(k + 1) % V.length].preload = "auto"; dem(CANH); }
+  function dem(s) { clearTimeout(hen); hen = setTimeout(() => mo(k + 1), s * 1000); }
+  nut.addEventListener("click", () => { chay = !chay; hinh(); if (chay) { phat(V[k]); dem(Math.max(.5, CANH - V[k].currentTime)); } else { clearTimeout(hen); V.forEach(v => v.pause()); } });
+  document.addEventListener("visibilitychange", () => { if (!chay) return; if (document.hidden) { clearTimeout(hen); V[k].pause(); } else { phat(V[k]); dem(Math.max(.5, CANH - V[k].currentTime)); } });
+  hinh(); if (chay) mo(0); })();
 /* ── Điều hướng ── */
 const VIEWS = ["tong-quan", "nhiem-vu", "chi-tieu"];
 function moTab(v) { if (!VIEWS.includes(v)) v = "tong-quan";
