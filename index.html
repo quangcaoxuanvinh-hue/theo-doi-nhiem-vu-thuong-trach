@@ -1,0 +1,33 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Theo dõi nhiệm vụ - Đảng ủy xã Thượng Trạch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F5F3F1;color:#1E1918;font:15px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+header{background:#7E0F15;color:#fff;border-bottom:4px solid #F0C02A;padding:28px 0}
+h1{font:700 28px/1.25 "Noto Serif","Times New Roman",serif;margin:4px 0}header p{margin:0}
+.o{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.o div,.b{background:#fff;border:1px solid #DCD4D0;border-radius:10px;padding:14px 16px}.o b{display:block;font-size:28px;line-height:1.2}
+.f{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.f input{flex:1 1 220px}
+input,select{font:inherit;padding:8px 10px;border:1px solid #B8AFAB;border-radius:8px;background:#fff;min-width:0;max-width:100%}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #DCD4D0;vertical-align:top}th{font-size:13px;color:#5F5552}
+td:first-child{font-weight:700;color:#A3161C;white-space:nowrap}
+.p{padding:2px 9px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap;background:#E6EDF4;color:#33516F}.p.sap{background:#FFF1CF;color:#7A4F00}.p.ht{background:#E4F4E4;color:#0F6A0F}
+footer{padding:20px 0 36px;font-size:13px;color:#5F5552}
+@media(max-width:700px){.o{grid-template-columns:1fr 1fr}thead{display:none}tr{display:block;border-bottom:1px solid #DCD4D0;padding:10px 0}td{display:block;border:0;padding:2px 0}td[data-l]::before{content:attr(data-l) ": ";color:#5F5552}}
+</style></head><body>
+<header><div class="w"><p>Văn phòng Đảng ủy xã Thượng Trạch</p><h1>Theo dõi nhiệm vụ</h1><p id="luc"></p></div></header>
+<main class="w"><div class="o" id="o"></div><div class="b"><div class="f"><input id="q" type="search" placeholder="Tìm nhiệm vụ, đơn vị" aria-label="Tìm nhiệm vụ, đơn vị"><select id="lv" aria-label="Lĩnh vực"></select></div>
+<table><thead><tr><th>Mã</th><th>Nhiệm vụ</th><th>Lĩnh vực</th><th>Nguồn giao</th><th>Đơn vị chủ trì</th><th>Hạn</th><th>Tình trạng</th></tr></thead><tbody id="t"></tbody></table></div></main>
+<footer class="w">Trang chỉ gồm một phần nhiệm vụ, nội dung đã rút gọn. Không gồm nhiệm vụ quá hạn.</footer>
+<script>
+const D={"luc": "12:10 24/12/2026", "nv": [{"ma": "TU-002", "nd": "Tổ chức Tháng hành động vì người cao tuổi Việt Nam", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh", "ct": "Chưa xác định", "han": "", "ht": false}, {"ma": "TU-007", "nd": "Nâng cao hiệu quả hoạt động của chính quyền địa phương hai cấp", "lv": "Tổ chức - cán bộ", "ng": "Cấp tỉnh", "ct": "Chưa xác định", "han": "2026-12-31", "ht": false}, {"ma": "TU-008", "nd": "Thực hiện Nghị quyết 57-NQ/TW, phát triển hạ tầng số và dữ liệu", "lv": "Chuyển đổi số", "ng": "Cấp tỉnh", "ct": "Chưa xác định", "han": "2026-12-31", "ht": false}, {"ma": "TU-010", "nd": "Tăng tốc giải ngân, tháo gỡ vướng mắc đất đai, giải phóng mặt bằng", "lv": "Đầu tư công", "ng": "Cấp tỉnh", "ct": "Chưa xác định", "han": "2026-12-31", "ht": false}, {"ma": "TU-011", "nd": "Hoàn thiện hồ sơ di sản tư liệu “Vĩ tuyến 17” trình UNESCO", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh", "ct": "Chưa xác định", "han": "2026-12-31", "ht": false}]},$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const h=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh"}).format(new Date()),vn=s=>s?s.split("-").reverse().join("/"):"Chưa có hạn cụ thể";
+const N=D.nv.map(t=>{const d=t.han?Math.round((Date.parse(t.han)-Date.parse(h))/864e5):null;return{...t,d,k:t.ht?"ht":d===null?"kh":d<0?"qua":d<=7?"sap":"trong"}}).filter(t=>t.k!=="qua");
+const L={ht:"Đã hoàn thành",kh:"Đang thực hiện",trong:"Trong hạn"},c=k=>N.filter(t=>t.k===k).length;
+$("luc").textContent="Số liệu cập nhật lúc "+D.luc;
+$("o").innerHTML=[["Nhiệm vụ trên trang",N.length],["Đến hạn trong 7 ngày",c("sap")],["Trong hạn",c("trong")],["Chưa có hạn cụ thể",c("kh")]].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join("");
+$("lv").innerHTML='<option value="">Tất cả lĩnh vực</option>'+[...new Set(N.map(t=>t.lv))].sort().map(x=>`<option>${e(x)}</option>`).join("");
+function ve(){const q=$("q").value.trim().toLowerCase(),lv=$("lv").value,r=N.filter(t=>(!lv||t.lv===lv)&&(!q||[t.ma,t.nd,t.ct].join(" ").toLowerCase().includes(q)));
+$("t").innerHTML=r.map(t=>`<tr><td>${e(t.ma)}</td><td>${e(t.nd)}</td><td data-l="Lĩnh vực">${e(t.lv)}</td><td data-l="Nguồn giao">${e(t.ng)}</td><td data-l="Chủ trì">${e(t.ct)}</td><td data-l="Hạn">${vn(t.han)}</td><td><span class="p ${t.k}">${t.k==="sap"?(t.d?"Còn "+t.d+" ngày":"Đến hạn hôm nay"):L[t.k]}</span></td></tr>`).join("")||'<tr><td colspan="7">Không có nhiệm vụ phù hợp.</td></tr>'}
+$("q").oninput=$("lv").onchange=ve;ve();
+</script></body></html>
