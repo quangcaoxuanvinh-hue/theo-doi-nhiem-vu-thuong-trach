@@ -148,7 +148,12 @@ main.wrap,footer{position:relative;z-index:1}header.top{z-index:3}
 @media (max-width:1380px){.xuan-canh,.xuan .den.l1,.xuan .den.r1{display:none}}
 @media (max-width:640px){.xuan b{font-size:12.5px;padding:7px 0}.xuan .den.l2,.xuan .den.r2{display:none}}
 .box.c-kh{border-top:4px solid #B8AFAB}
-header.top{background:linear-gradient(100deg,#7E0F15 0%,#A3161C 55%,#7E0F15 100%)}
+/* Ảnh nền tiêu đề: chữ của trang nằm nửa trái, chữ có sẵn trong ảnh nằm nửa phải */
+header.top{background:linear-gradient(90deg,rgba(30,10,14,.74) 0,rgba(30,10,14,.5) 34%,rgba(30,10,14,0) 56%),url("anh-nen.jpg") 50% 11.5%/cover no-repeat #1C2B3A;min-height:clamp(340px,31vw,470px);align-items:flex-start}
+header.top .wrap{grid-template-columns:minmax(0,1fr);gap:14px;padding-right:49%}
+header.top .cq{text-align:left}header.top .ngay{text-align:left;justify-items:start}
+header.top .ngay i,header.top .tde,header.top .cq{text-shadow:0 1px 5px rgba(0,0,0,.75)}
+@media (max-width:760px){header.top{display:block;min-height:0;background:url("anh-nen.jpg") 50% 0/100% auto no-repeat #7E0F15;padding-top:56.25vw}header.top .wrap{padding-right:20px;padding-block:16px 18px;gap:8px}}
 </style></head><body>
 <header class="top"><div class="wrap">
   <div class="cq">Đảng ủy xã Thượng Trạch<br>Văn phòng<span class="sao">★</span></div>
@@ -215,7 +220,7 @@ header.top{background:linear-gradient(100deg,#7E0F15 0%,#A3161C 55%,#7E0F15 100%
 <script>
 (() => {
 "use strict";
-const D = {"luc": "2026-12-24T14:23", "nv": [{"ma": "TU-002", "nd": "Tổ chức Tháng hành động vì người cao tuổi Việt Nam", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh giao", "ct": "Ủy ban MTTQ Việt Nam xã", "han": "", "tt": "Đang triển khai"}, {"ma": "TU-007", "nd": "Nâng cao hiệu quả hoạt động của chính quyền địa phương hai cấp", "lv": "Tổ chức - cán bộ", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-008", "nd": "Thực hiện Nghị quyết 57-NQ/TW, phát triển hạ tầng số và dữ liệu", "lv": "Chuyển đổi số", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-010", "nd": "Tăng tốc giải ngân, tháo gỡ vướng mắc đất đai, giải phóng mặt bằng", "lv": "Đầu tư công", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-011", "nd": "Hoàn thiện hồ sơ di sản tư liệu “Vĩ tuyến 17” trình UNESCO", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}]};
+const D = {"luc": "2026-12-24T14:22", "nv": [{"ma": "TU-002", "nd": "Tổ chức Tháng hành động vì người cao tuổi Việt Nam", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh giao", "ct": "Ủy ban MTTQ Việt Nam xã", "han": "", "tt": "Đang triển khai"}, {"ma": "TU-007", "nd": "Nâng cao hiệu quả hoạt động của chính quyền địa phương hai cấp", "lv": "Tổ chức - cán bộ", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-008", "nd": "Thực hiện Nghị quyết 57-NQ/TW, phát triển hạ tầng số và dữ liệu", "lv": "Chuyển đổi số", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-010", "nd": "Tăng tốc giải ngân, tháo gỡ vướng mắc đất đai, giải phóng mặt bằng", "lv": "Đầu tư công", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-011", "nd": "Hoàn thiện hồ sơ di sản tư liệu “Vĩ tuyến 17” trình UNESCO", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const p2 = n => String(n).padStart(2, "0"), DAY = 864e5;
