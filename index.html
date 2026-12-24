@@ -194,7 +194,7 @@ header.top .ngay i,header.top .tde,header.top .cq{text-shadow:0 1px 3px rgba(0,0
 <section data-view="nhiem-vu" hidden>
   <div class="card">
     <div class="loc">
-      <label class="q">Tìm trong nội dung, mã, đơn vị<input id="f-q" type="search" placeholder="Ví dụ: giải ngân, TU-007"></label>
+      <label class="q">Tìm trong nội dung, mã, đơn vị<input id="f-q" type="search" placeholder="Ví dụ: giải ngân, TU-BT-005"></label>
       <label>Tình trạng<select id="f-tt"><option value="">Tất cả</option><option value="sap">Đến hạn trong 7 ngày</option><option value="trong">Trong hạn</option><option value="ht">Đã hoàn thành</option><option value="kh">Chưa có hạn cụ thể</option></select></label>
       <label>Nguồn giao<select id="f-ng"></select></label>
       <select id="f-vb" hidden></select>
@@ -226,7 +226,7 @@ header.top .ngay i,header.top .tde,header.top .cq{text-shadow:0 1px 3px rgba(0,0
 <script>
 (() => {
 "use strict";
-const D = {"luc": "2026-12-24T14:22", "nv": [{"ma": "TU-002", "nd": "Tổ chức Tháng hành động vì người cao tuổi Việt Nam", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh giao", "ct": "Ủy ban MTTQ Việt Nam xã", "han": "", "tt": "Đang triển khai"}, {"ma": "TU-007", "nd": "Nâng cao hiệu quả hoạt động của chính quyền địa phương hai cấp", "lv": "Tổ chức - cán bộ", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-008", "nd": "Thực hiện Nghị quyết 57-NQ/TW, phát triển hạ tầng số và dữ liệu", "lv": "Chuyển đổi số", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-010", "nd": "Tăng tốc giải ngân, tháo gỡ vướng mắc đất đai, giải phóng mặt bằng", "lv": "Đầu tư công", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-011", "nd": "Hoàn thiện hồ sơ di sản tư liệu “Vĩ tuyến 17” trình UNESCO", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}]};
+const D = {"luc": "2026-12-24T15:21", "nv": [{"ma": "TU-BT-005", "nd": "Nâng cao hiệu quả hoạt động của chính quyền địa phương hai cấp", "lv": "Tổ chức - cán bộ", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-BT-006", "nd": "Thực hiện Nghị quyết 57-NQ/TW, phát triển hạ tầng số và dữ liệu", "lv": "Chuyển đổi số", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-BT-007", "nd": "Tăng tốc giải ngân, tháo gỡ vướng mắc đất đai, giải phóng mặt bằng", "lv": "Đầu tư công", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-BT-008", "nd": "Hoàn thiện hồ sơ di sản tư liệu “Vĩ tuyến 17” trình UNESCO", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh giao", "ct": "UBND xã", "han": "2026-12-31", "tt": "Đang triển khai"}, {"ma": "TU-BTV-001", "nd": "Tổ chức Tháng hành động vì người cao tuổi Việt Nam", "lv": "Văn hóa - xã hội", "ng": "Cấp tỉnh giao", "ct": "Ủy ban MTTQ Việt Nam xã", "han": "", "tt": "Đang triển khai"}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const p2 = n => String(n).padStart(2, "0"), DAY = 864e5;
